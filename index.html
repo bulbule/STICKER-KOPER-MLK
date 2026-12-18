@@ -284,7 +284,7 @@ function buildGrid(){
     return;
   }
   $("mainTitle").textContent=state.pages.length+" stiker";
-  $("mainInfo").textContent="Klik stiker untuk edit. Ctrl+klik = pilih satu-satu, Shift+klik = pilih rentang (di HP: nyalakan "Pilih banyak"), lalu ubah hotel/warna sekaligus.";
+  $("mainInfo").textContent="Klik stiker untuk edit. Ctrl+klik = pilih satu-satu, Shift+klik = pilih rentang (di HP: nyalakan tombol Pilih banyak), lalu ubah hotel/warna sekaligus.";
   state.pages.forEach((p,i)=>{
     const d=document.createElement("div");d.className="pg"+(selIdx().includes(i)?" sel":"");d.style.width=(thumbW()+16)+"px";d.dataset.i=i;
     d.innerHTML='<canvas></canvas><div class="cap"></div>'+(hasOv(p)?'<span class="tag">diubah</span>':'');
