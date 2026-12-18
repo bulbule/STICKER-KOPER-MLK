@@ -160,6 +160,7 @@ input[type=color]{width:44px;height:30px;padding:0;border:1px solid var(--line);
   <div class="bar">
     <b id="mainTitle">Pratinjau template</b>
     <span class="hint" id="mainInfo" style="margin:0"></span>
+    <button class="sm" id="btnMulti">Pilih banyak: mati</button>
     <button class="sm" id="btnSelAll">Pilih semua</button>
     <button class="sm" id="btnSelGrp">Pilih satu grup</button>
     <button class="sm" id="btnSelNone">Batal pilih</button>
@@ -283,7 +284,7 @@ function buildGrid(){
     return;
   }
   $("mainTitle").textContent=state.pages.length+" stiker";
-  $("mainInfo").textContent="Klik stiker untuk edit. Ctrl+klik = pilih satu-satu, Shift+klik = pilih rentang, lalu ubah hotel/warna sekaligus.";
+  $("mainInfo").textContent="Klik stiker untuk edit. Ctrl+klik = pilih satu-satu, Shift+klik = pilih rentang (di HP: nyalakan "Pilih banyak"), lalu ubah hotel/warna sekaligus.";
   state.pages.forEach((p,i)=>{
     const d=document.createElement("div");d.className="pg"+(selIdx().includes(i)?" sel":"");d.style.width=(thumbW()+16)+"px";d.dataset.i=i;
     d.innerHTML='<canvas></canvas><div class="cap"></div>'+(hasOv(p)?'<span class="tag">diubah</span>':'');
@@ -394,7 +395,9 @@ $("btnDup").onclick=()=>{
   const p=curPage();if(!p)return;
   state.pages.splice(state.sel+1,0,JSON.parse(JSON.stringify(p)));state.sel++;state.selSet=[state.sel];save();buildScope();buildGrid();refreshForm();};
 function markSel(){const set=new Set(selIdx());document.querySelectorAll(".pg").forEach(d=>d.classList.toggle("sel",set.has(+d.dataset.i)));}
+let multiMode=false;
 function selectPage(i,ev){
+  if(multiMode&&!(ev&&ev.shiftKey))ev={ctrlKey:true};
   const cur=new Set(selIdx().length&&state.scope.t==="pg"?selIdx():(state.sel>=0?[state.sel]:[]));
   if(ev&&ev.shiftKey&&state.sel>=0){
     const a=Math.min(state.sel,i),b=Math.max(state.sel,i);
@@ -408,6 +411,7 @@ function selectPage(i,ev){
   }else{state.sel=i;state.selSet=[i];}
   state.scope={t:"pg"};save();markSel();buildScope();refreshForm();
 }
+$("btnMulti").onclick=()=>{multiMode=!multiMode;$("btnMulti").textContent="Pilih banyak: "+(multiMode?"NYALA (tap = tambah/batal)":"mati");$("btnMulti").style.background=multiMode?"#ffd89a":"";};
 $("btnSelAll").onclick=()=>{if(!state.pages.length)return;state.selSet=state.pages.map((_,i)=>i);state.sel=0;state.scope={t:"pg"};save();markSel();buildScope();refreshForm();};
 $("btnSelNone").onclick=()=>{state.selSet=[];state.sel=-1;state.scope={t:"g"};save();markSel();buildScope();refreshForm();};
 $("btnSelGrp").onclick=()=>{const p=curPage();if(!p)return;state.selSet=state.pages.map((q,i)=>q.group===p.group?i:-1).filter(i=>i>=0);state.scope={t:"pg"};save();markSel();buildScope();refreshForm();};
