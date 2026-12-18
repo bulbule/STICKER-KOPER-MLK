@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#2f6bff"/>
+      <stop offset="0.55" stop-color="#1636b8"/>
+      <stop offset="1" stop-color="#091650"/>
+    </radialGradient>
+    <linearGradient id="kisF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2a33"/>
+      <stop offset="1" stop-color="#050507"/>
+    </linearGradient>
+    <linearGradient id="kisS" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14141a"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0a8"/>
+      <stop offset="0.5" stop-color="#f2c230"/>
+      <stop offset="1" stop-color="#b8860b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7fb0ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7fb0ff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="tagclip"><rect x="-30" y="-50" width="60" height="100" rx="9"/></clipPath>
+    <path id="spark" d="M0,-1 C0.08,-0.25 0.25,-0.08 1,0 C0.25,0.08 0.08,0.25 0,1 C-0.08,0.25 -0.25,0.08 -1,0 C-0.25,-0.08 -0.08,-0.25 0,-1Z"/>
+    <!-- stiker koper -->
+    <g id="tag">
+      <rect x="-31" y="-51" width="62" height="102" rx="10" fill="#fff" opacity="0.25"/>
+      <g clip-path="url(#tagclip)">
+        <rect x="-30" y="-50" width="60" height="100" fill="#f1f3f9"/>
+        <path d="M-30,-26 Q0,-40 30,-22 L30,-12 Q0,-28 -30,-12Z" fill="#e5262d"/>
+        <path d="M-30,-12 Q0,-28 30,-12 L30,50 L-30,50Z" fill="#12299c"/>
+        <rect x="-22" y="-6" width="44" height="17" fill="#fff"/>
+        <rect x="-22" y="-6" width="44" height="8.5" fill="#e5262d"/>
+        <rect x="-26" y="15" width="52" height="10" rx="3" fill="#e5262d"/>
+        <rect x="-26" y="28" width="52" height="10" rx="3" fill="#fff"/>
+        <rect x="-26" y="41" width="52" height="5" rx="2" fill="#fff" opacity="0.85"/>
+      </g>
+      <circle cx="0" cy="-39" r="5.5" fill="#0d1f7a" stroke="#c9ced9" stroke-width="2"/>
+      <rect x="-30" y="-50" width="60" height="100" rx="9" fill="none" stroke="#fff" stroke-width="2.5"/>
+    </g>
+  </defs>
+
+  <!-- latar -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g fill="#fff" opacity="0.55">
+    <circle cx="70" cy="90" r="2.2"/><circle cx="440" cy="70" r="2"/><circle cx="470" cy="300" r="1.8"/>
+    <circle cx="40" cy="250" r="1.8"/><circle cx="380" cy="470" r="2.2"/><circle cx="130" cy="455" r="1.8"/>
+    <circle cx="300" cy="45" r="1.6"/><circle cx="215" cy="480" r="1.5"/>
+  </g>
+  <circle cx="256" cy="262" r="170" fill="url(#glow)"/>
+
+  <!-- orbit belakang -->
+  <g transform="rotate(-25 256 262)" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+    <path d="M56,248 A200,58 0 0 1 456,248"/>
+    <path d="M56,276 A200,52 0 0 1 456,276" stroke-width="7" opacity="0.9"/>
+  </g>
+
+  <!-- Ka'bah -->
+  <g stroke-linejoin="round" transform="translate(260 262) scale(1.25) translate(-260 -262)">
+    <!-- sisi depan -->
+    <polygon points="186,214 266,230 266,336 186,320" fill="url(#kisF)" stroke="#fff" stroke-width="3"/>
+    <!-- sisi kanan -->
+    <polygon points="266,230 334,204 334,310 266,336" fill="url(#kisS)" stroke="#fff" stroke-width="3"/>
+    <!-- atap -->
+    <polygon points="186,214 254,190 334,204 266,230" fill="#3b3b46" stroke="#fff" stroke-width="3"/>
+    <!-- hizam (sabuk emas) -->
+    <polygon points="186,236 266,252 266,268 186,252" fill="url(#gold)"/>
+    <polygon points="266,252 334,226 334,242 266,268" fill="url(#gold)" opacity="0.85"/>
+    <!-- garis ornamen emas -->
+    <polygon points="186,258 266,274 266,277 186,261" fill="#f2c230" opacity="0.8"/>
+    <polygon points="266,274 334,248 334,251 266,277" fill="#f2c230" opacity="0.6"/>
+    <!-- pintu emas -->
+    <polygon points="212,282 244,288.4 244,327 212,320.6" fill="url(#gold)" stroke="#fff3b0" stroke-width="1.5"/>
+    <polygon points="217,288 239,292.4 239,321 217,316.6" fill="#8a5a00" opacity="0.55"/>
+    <!-- sedikit detail kain -->
+    <line x1="266" y1="230" x2="266" y2="336" stroke="#fff" stroke-width="2" opacity="0.6"/>
+  </g>
+
+  <!-- orbit depan -->
+  <g transform="rotate(-25 256 262)" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+    <path d="M56,248 A200,58 0 0 0 456,248"/>
+    <path d="M56,276 A200,52 0 0 0 456,276" stroke-width="7" opacity="0.9"/>
+  </g>
+
+  <!-- stiker koper mengelilingi -->
+  <use href="#tag" transform="translate(80,352) rotate(-14) scale(0.78)"/>
+  <use href="#tag" transform="translate(436,176) rotate(18) scale(0.78)"/>
+  <use href="#tag" transform="translate(232,420) rotate(6) scale(0.62)"/>
+  <use href="#tag" transform="translate(284,96) rotate(-8) scale(0.62)"/>
+
+  <!-- sparkle -->
+  <use href="#spark" transform="translate(172,186) scale(24)" fill="#fff"/>
+  <use href="#spark" transform="translate(360,356) scale(30)" fill="#fff"/>
+  <use href="#spark" transform="translate(396,110) scale(12)" fill="#fff" opacity="0.9"/>
+</svg>
